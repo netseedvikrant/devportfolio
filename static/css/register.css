@@ -1,0 +1,11 @@
+body{background-color:grey; margin:0}
+h1{color:rgb(46, 42, 42); font-size:50px;}
+#menu{height:20%; background-color: rgb(65, 65, 179); border: rgb(8, 8, 8);}
+button{height: 30px; width: 60px; margin:5px; border-radius: 5px;}
+#name{height:30px; width:250px}
+#email{height:30px; width:250px}
+#pass{height:30px; width:250px}
+#mobno{height:30px; width:250px}
+
+
+

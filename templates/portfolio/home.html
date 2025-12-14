@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h1>Welcome</h1>
+    <p>This is the home page. Use the navigation to view projects or create your portfolio.</p>
+    <a href="{% url 'create_portfolio' %}" class="btn btn-primary">Create / Edit Portfolio</a>
+    <a href="{% url 'projects' %}" class="btn btn-outline-primary">View Projects</a>
+</div>
+{% endblock %}

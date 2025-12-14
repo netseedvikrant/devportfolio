@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+
+    <!-- Project info at top -->
+    <h1 class="mb-3">{{ project.title }}</h1>
+    <p class="text-muted mb-4">{{ project.technologies }}</p>
+
+    {% if portfolio %}
+        <!-- Hero / Profile -->
+        <div class="row align-items-center mb-5">
+            <div class="col-md-4 text-center">
+                {% if portfolio.profile_photo %}
+                <img src="{{ portfolio.profile_photo.url }}" class="img-fluid rounded-circle profile-photo"
+                     style="max-width: 250px;">
+                {% endif %}
+            </div>
+            <div class="col-md-8">
+                <h2>{{ portfolio.first_name }} {{ portfolio.last_name }}</h2>
+                <h4 class="text-muted">{{ portfolio.title }}</h4>
+                <p>{{ portfolio.about }}</p>
+                <p>
+                    <strong>Location:</strong> {{ portfolio.location }}<br>
+                    <strong>Email:</strong> {{ portfolio.email }}<br>
+                    <strong>Phone:</strong> {{ portfolio.phone }}
+                </p>
+                <div class="mt-3">
+                    {% if portfolio.github %}
+                    <a href="{{ portfolio.github }}" class="btn btn-dark btn-sm me-2" target="_blank">GitHub</a>
+                    {% endif %}
+                    {% if portfolio.linkedin %}
+                    <a href="{{ portfolio.linkedin }}" class="btn btn-info btn-sm me-2" target="_blank">LinkedIn</a>
+                    {% endif %}
+                    {% if portfolio.twitter %}
+                    <a href="{{ portfolio.twitter }}" class="btn btn-primary btn-sm" target="_blank">Twitter</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        {% if skills %}
+        <div class="mb-5">
+            <h3>Skills</h3>
+            <div class="row">
+                {% for skill in skills %}
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ skill.name }}</h5>
+                            <span class="badge bg-primary">{{ skill.get_level_display }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if experiences %}
+        <div class="mb-5">
+            <h3>Experience</h3>
+            {% for exp in experiences %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ exp.position }}</h5>
+                    <p class="card-subtitle mb-2 text-muted">{{ exp.company }}</p>
+                    <p class="card-text">{{ exp.description }}</p>
+                    <small class="text-muted">
+                        {{ exp.start_date }} -
+                        {% if exp.is_current %}Present{% else %}{{ exp.end_date }}{% endif %}
+                    </small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if education %}
+        <div class="mb-5">
+            <h3>Education</h3>
+            {% for edu in education %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ edu.degree }}</h5>
+                    <p class="card-subtitle mb-2 text-muted">{{ edu.institution }}</p>
+                    <p class="card-text">{{ edu.field_of_study }}</p>
+                    <small class="text-muted">{{ edu.start_year }} - {{ edu.end_year }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% else %}
+        <p class="text-muted">No portfolio data available for this user.</p>
+        <a href="{% url 'create_portfolio' %}" class="btn btn-primary">Create your portfolio</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <h2 class="mb-4">Login</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <form id="loginForm" method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+
+                <p class="mt-3 text-center">
+                    Don’t have an account?
+                    <a href="{% url 'accounts:register' %}">Register</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('loginForm');
+
+    function showError(input, message) {
+        input.classList.add('is-invalid');
+        let feedback = input.parentElement.querySelector('.client-error');
+        if (!feedback) {
+            feedback = document.createElement('div');
+            feedback.className = 'client-error text-danger small mt-1';
+            input.parentElement.appendChild(feedback);
+        }
+        feedback.textContent = message;
+    }
+
+    function clearError(input) {
+        input.classList.remove('is-invalid');
+        const feedback = input.parentElement.querySelector('.client-error');
+        if (feedback) feedback.textContent = '';
+    }
+
+    function isEmailValid(email) {
+        const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return pattern.test(email);
+    }
+
+    form.addEventListener('submit', function (e) {
+        const email    = form.querySelector('input[name="email"]');
+        const password = form.querySelector('input[name="password"]');
+        let valid = true;
+
+        clearError(email);
+        clearError(password);
+
+        if (!email.value.trim()) {
+            showError(email, 'Email is required.');
+            valid = false;
+        } else if (!isEmailValid(email.value.trim())) {
+            showError(email, 'Enter a valid email address.');
+            valid = false;
+        }
+
+        if (!password.value) {
+            showError(password, 'Password is required.');
+            valid = false;
+        }
+
+        if (!valid) {
+            e.preventDefault();
+        }
+    });
+});
+</script>
+
+{% endblock %}
